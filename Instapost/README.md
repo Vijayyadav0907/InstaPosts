@@ -35,5 +35,9 @@ Frontend: https://my-project-myproject.vercel.app/
 
 Backend: https://instaposts-zhxs.onrender.com
 
-Run `npm run build` to create `dist/`. The tracked `.env.production` sets `VITE_API_BASE_URL=https://instaposts-zhxs.onrender.com/api/v1` for production builds. Local development continues to use the Vite proxy on port 300. If Vercel already defines `VITE_API_BASE_URL`, update it to this same value because deployment environment variables override this file. Redeploy both services after pushing these changes. Keep ImageKit and database credentials on the backend only.
+Run `npm run build` to create `dist/`. Set the Vercel project Root Directory to `Instapost`, use the Vite framework preset, build command `npm run build`, and output directory `dist`.
+
+The frontend requests `/api/v1` on its own origin. The tracked `vercel.json` forwards `/api/*` requests (including uploads, updates, and deletes) to `https://instaposts-zhxs.onrender.com/api/*`. This avoids cross-origin browser requests and does not require `VITE_API_BASE_URL`; that variable is no longer used. Local development continues to use the Vite proxy on port 300.
+
+Push the frontend changes and redeploy Vercel to activate the proxy. Verify `https://my-project-myproject.vercel.app/api/v1/get-posts` returns JSON. The backend must also be running with its MongoDB and ImageKit environment variables configured on Render. Keep these credentials on the backend only.
 

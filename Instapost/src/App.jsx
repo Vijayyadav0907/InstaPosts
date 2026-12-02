@@ -1,12 +1,14 @@
 ﻿import { useEffect, useRef, useState } from 'react'
 import './App.css'
 
-const API = (import.meta.env.VITE_API_BASE_URL || '/api/v1').replace(/\/$/, '')
+// Vite proxies this path locally; vercel.json proxies it to Render in production.
+const API = '/api/v1'
 async function request(path, options = {}) {
   let response
   try { response = await fetch(`${API}${path}`, options) }
-  catch { throw new Error('Cannot reach the server. Make sure your backend is running and try again.') }
+  catch { throw new Error('Cannot reach the server. Please check your connection and try again.') }
   const data = await response.json().catch(() => null)
+  if (!data) throw new Error(`The server returned an invalid response (${response.status}). It may be starting up. Please try again shortly.`)
   if (!response.ok || !data || data.success === false) throw new Error(data?.error || data?.message || 'The request failed. Please try again.')
   return data
 }
