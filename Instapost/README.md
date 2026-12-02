@@ -31,5 +31,9 @@ The Vite development proxy forwards `/api` to `http://localhost:300`, matching t
 
 ## Production
 
-Run `npm run build` to create `dist/`. Set `VITE_API_BASE_URL` to your deployed backend's full API base URL (for example, `https://your-api.example/api/v1`) before building, or configure your hosting server to proxy `/api` to the backend. The Vite development proxy is not included in production builds. Keep ImageKit and database credentials on the backend only.
+Frontend: https://my-project-myproject.vercel.app/
+
+Backend: https://instaposts-zhxs.onrender.com
+
+Run `npm run build` to create `dist/`. The tracked `.env.production` sets `VITE_API_BASE_URL=https://instaposts-zhxs.onrender.com/api/v1` for production builds. Local development continues to use the Vite proxy on port 300. If Vercel already defines `VITE_API_BASE_URL`, update it to this same value because deployment environment variables override this file. Redeploy both services after pushing these changes. Keep ImageKit and database credentials on the backend only.
 
